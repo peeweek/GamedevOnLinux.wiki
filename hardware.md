@@ -39,7 +39,8 @@ Similarly to AMD GPUs, Intel provides open-source drivers in the kernel : `mesa`
 
 The main command you can use is `sudo lshw -c video` which executes `lshw` (LiSt HardWare) as a super user, querying the video cards.
 
-It should return something like : ```
+It should return something like : 
+```
  *-display                 
        description: VGA compatible controller
        product: AD104 [GeForce RTX 4070 SUPER]
