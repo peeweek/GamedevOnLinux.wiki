@@ -9,7 +9,7 @@ This wiki is also rather limited to the workflow I found most convenient for my 
 In this section you will find insights on how to set-up a proper linux development environment. 
 - [Linux Distributions and Fedora]
 - [Running Applications] : [dnf], [flatpaks], [raw binaries], [wine]
-- [Drivers and hardware compatibility]
+- [Drivers and hardware compatibility](hardware)
 
 # Contributing this Wiki
 
