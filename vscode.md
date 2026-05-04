@@ -31,6 +31,21 @@ However the 25.08 branch is not available on Flathub, or Fedora flatpaks repo if
 
 ```
 flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8
+flatpak install flathub org.freedesktop.Sdk.Extension.mono6
 ```
+
+If required you will need to select the 25.08 branches to install the correct versions.
+
+## Unity : Requirements for Intellisense
+
+While opening unity C# files in VSCode, you will often miss syntax coloring and intellisense, displaying that the SLN (or SLNX) can't be opened as it was unable to open C# 9 SDK or later. As we installed dotnet8, it will work for unity, but not for VSCode. As a precaution I also installed dotnet9 and dotnet10, branch 25.08
+
+```
+flatpak install flathub org.freedesktop.Sdk.Extension.dotnet9
+flatpak install flathub org.freedesktop.Sdk.Extension.dotnet10
+```
+
+After a restart of VSCode it did intellisense correctly.
+
 
 
