@@ -12,6 +12,13 @@ In order to install unity, you need to install Unity Hub. There are many ways to
 - The [Official Unity Method](https://docs.unity.com/en-us/hub/install-hub-linux) requires either Ubuntu/debian or a RHEL/CentOS distribution. It installs the Hub as a system package. If you follow this route, you will require to install Visual Studio Code or other IDEs the same way to ease your workflow
 - Another way is to install the [Flatpak](flatpak) version of the Unity Hub : it is hosted at [FlatHub](https://flathub.org/en/apps/com.unity.UnityHub), and will be available out-of-the box in Fedora. Using the flatpak version of Unity Hub will require you to use a Flatpak version of Visual Studio Code (or Jetbrains Rider)
 
+## Drivers & GPUs
+
+Unity works on linux generally well on most graphics cards, however on some Intel iGPUs many graphic features can be absent or display poor performance. Generally speaking it is advised to use a "proper" GPU such as a NVIDIA or AMD graphics card.
+
+In order to provide all graphics features, NVIDIA Driver must be used, the `nouveau` driver lacks mostly all compute capabilities, which can be troublesome for many projects.
+
+
 ## Flatpak install
 
 Flathub mostly hosts all packages needed, both Unity and Visual Studio Code can be installed using flatpaks.
@@ -29,3 +36,10 @@ flatpak install org.freedesktop.Sdk.Extension.mono6
 ```
 
 for each install, you need to select the correct branch (25.08)
+
+
+## Quirks & Oddities
+
+- Vulkan shader compilation is synchronous, so it will stall your GPU until the shader is compiled. This can be quite annoying at project load, but provides a smoother experience in the end.
+- Editor Windows tend to dock weirdly, showing a larger preview of the docking than it actually occupies. This doesn't seem to be related to any window manager, but more the way unity handles docking.
+- OpenGL 4.5 is OLD. It lacks a ton of rendering features and as such advanced rendering and computation (HDRP/VFXGraph) are out of the question. It is generally a better idea to switch to Vulkan if they are required. OpenGL 4.5 can stay for compatibility on older hardware.
