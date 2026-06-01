@@ -12,6 +12,12 @@ In order to install unity, you need to install Unity Hub. There are many ways to
 - The [Official Unity Method](https://docs.unity.com/en-us/hub/install-hub-linux) requires either Ubuntu/debian or a RHEL/CentOS distribution. It installs the Hub as a system package. If you follow this route, you will require to install Visual Studio Code or other IDEs the same way to ease your workflow
 - Another way is to install the [Flatpak](flatpak) version of the Unity Hub : it is hosted at [FlatHub](https://flathub.org/en/apps/com.unity.UnityHub), and will be available out-of-the box in Fedora. Using the flatpak version of Unity Hub will require you to use a Flatpak version of Visual Studio Code (or Jetbrains Rider)
 
+## Connecting an IDE
+
+There are mainly 2 IDEs you can run on linux for use with Unity:
+- [Visual Studio Code](ide-vscode) : Free and partly open source (has telemetry), some alternatives do provide the IDE without the telemetry, but I haven't tested them.
+- [Jetbrains Rider](ide-jetbrains-rider) : Paid for Commercial use.
+
 ## Drivers & GPUs
 
 Unity works on linux generally well on most graphics cards, however on some Intel iGPUs many graphic features can be absent or display poor performance. Generally speaking it is advised to use a "proper" GPU such as a NVIDIA or AMD graphics card.
