@@ -65,3 +65,11 @@ As the _nouveau_ driver has not entire support for compute capability and degrad
 ### Locking to 860.xx version on Fedora/RHEL
 
 Locking to this driver release track is achieved simply by not installing the generic package of `akmods-nvidia` which selects any newer package upon install/upgrade (ie: driver 860.xx got eventually replaced by a 9xx.xx when available), but instead stay with the `akmods-nvidia-860.xx` package.
+
+As root:
+```
+# dnf remove akmod-nvidia
+# dnf install akmod-nvidia-580xx
+```
+
+(Note: you will need to have activated the required nonfree package repositories for the nvidia driver (RPM Fusion))
