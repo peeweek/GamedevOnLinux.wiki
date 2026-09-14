@@ -55,3 +55,13 @@ It should return something like :
        resources: irq:159 memory:fb000000-fbffffff memory:d0000000-dfffffff memory:e0000000-e1ffffff ioport:e000(size=128) memory:c0000-dffff
 ```
 something worth noting is the `configuration : driver=nvidia` part where we see that the graphics card is using the proprietary `nvidia` driver.
+
+## nVIDIA drivers & compatibility.
+
+As of 2026, nVIDIA drivers support cards from the _Turing_ (RTX 20XX) architecture, meaning that many cards from the _Pascal_ (GTX 10XX) and _Maxwell_ (GTX 9XX) generations are now out of support on the latest 9xx.xx driver and will fallback to the _nouveau_ driver.
+
+As the _nouveau_ driver has not entire support for compute capability and degraded gaming performance, it is not advised to use it for game development, and is highly recommended to stay on the 860.xx driver, either by locking your package manager to this version.
+
+### Locking to 860.xx version on Fedora/RHEL
+
+Locking to this driver release track is achieved simply by not installing the generic package of `akmods-nvidia` which selects any newer package upon install/upgrade (ie: driver 860.xx got eventually replaced by a 9xx.xx when available), but instead stay with the `akmods-nvidia-860.xx` package.
