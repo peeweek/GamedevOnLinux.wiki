@@ -4,59 +4,7 @@ VSCode (Visual Studio Code) is an IDE from Microsoft that is very popular from i
 
 Historically, Unity did develop its own plugin to debug and attach to processes, but it was dropped, then reignited by microsoft that supports it now.
 
-
-<html><head></head><body><h2>Flatpak Version</h2>
-<p>VSCode is generally installed using its <a href="https://github.com/peeweek/GamedevOnLinux/wiki/flatpak">Flatpak</a> version through GNOME Software. It is the easiest way to install, but it runs inside a sandbox: it can't see the dotnet or mono installed on your system (e.g. <code>/usr/lib64/dotnet</code>), so it needs its own SDKs, provided as Flatpak SDK extensions.</p>
-<h3>1. Find the runtime branch you need</h3>
-<p>SDK extensions only get mounted into the app if their <strong>branch matches the runtime VSCode uses</strong>. Check it with:</p>
-<pre><code>flatpak info com.visualstudio.code | grep -i runtime
-</code></pre>
-<p>Example output: <code>Runtime: org.freedesktop.Sdk/x86_64/25.08</code> -&gt; you need the <code>25.08</code> branch of every extension below.</p>
-<p>⚠️ When the VSCode flatpak updates to a new runtime branch, extensions installed on the old branch silently stop working. If dotnet "disappears" after an update, this is the first thing to check.</p>
-<h3>2. Install the SDK extensions (matching branch)</h3>
-<pre><code>flatpak install flathub org.freedesktop.Sdk.Extension.dotnet10//25.08
-flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8//25.08
-flatpak install flathub org.freedesktop.Sdk.Extension.mono6//25.08
-</code></pre>
-<p>(Install <code>dotnet9</code> too if you need it. Check what is installed with <code>flatpak list --runtime | grep Sdk.Extension</code>.)</p>
-<h3>3. Enable the extensions</h3>
-<p>Remove any old manual <code>PATH</code> / <code>DOTNET_ROOT</code> overrides first (older versions of this page used <code>dotnet5</code> paths, which are obsolete):</p>
-<pre><code>flatpak override --user --reset com.visualstudio.code
-</code></pre>
-<p>Then enable the SDK extensions with the variable the VSCode flatpak understands:</p>
-<pre><code>flatpak override --user --env=FLATPAK_ENABLE_SDK_EXT=dotnet10,mono6 com.visualstudio.code
-flatpak kill com.visualstudio.code
-</code></pre>
-<p>Notes:</p>
-<ul>
-<li>Enable <strong>only the SDK you want VSCode to use</strong> (here <code>dotnet10</code>). With several dotnet extensions enabled at once, the C# extension picked the .NET 8 SDK and complained that no .NET 10 SDK was installed.</li>
-<li>Run <code>flatpak kill</code> and relaunch: reloading the VSCode window is not enough, the environment only changes on a fresh launch.</li>
-</ul>
-<h3>4. Point the C# extensions at the SDK</h3>
-<p>If VSCode still doesn't find the SDK, add this to your VSCode <code>settings.json</code>:</p>
-<pre><code class="language-json">"dotnetAcquisitionExtension.existingDotnetPath": [
-  { "extensionId": "ms-dotnettools.csharp", "path": "/usr/lib/sdk/dotnet10/bin/dotnet" },
-  { "extensionId": "ms-dotnettools.csdevkit", "path": "/usr/lib/sdk/dotnet10/bin/dotnet" },
-  { "extensionId": "ms-dotnettools.vscode-dotnet-runtime", "path": "/usr/lib/sdk/dotnet10/bin/dotnet" }
-]
-</code></pre>
-<p>You can check that the extension works inside the sandbox with:</p>
-<pre><code>flatpak run --command=/usr/lib/sdk/dotnet10/bin/dotnet com.visualstudio.code --list-sdks
-</code></pre>
-<h3>5. Missing .NET 8 runtime (Unity projects)</h3>
-<p>Unity projects often target .NET 8 while the SDK is .NET 10. A single dotnet install only sees its own runtimes, so the C# extension will report <strong>"Missing runtimes for .NET 8"</strong>. In the <em>C# Workspace Requirements</em> page, click <strong>Resolve Requirements</strong>: it installs only the .NET 8 <em>runtime</em> into VSCode's own storage and keeps using your .NET 10 SDK. Then reload VSCode.</p>
-<p>(If the button instead offers to install an <em>SDK</em>, don't click it: that means the .NET 10 SDK itself isn't detected yet, go back to steps 1-4.)</p>
-<h3>Troubleshooting</h3>
-
-Symptom | Check
--- | --
-dotnet --list-sdks in a terminal shows /usr/lib64/dotnet/... | That is the host's dotnet, not the sandbox's. Test with the flatpak run --command=... line from step 4.
-flatpak run --command=sh ... -c 'echo $PATH' shows no SDK paths | Expected: --command=sh bypasses the VSCode launcher that applies FLATPAK_ENABLE_SDK_EXT. Test inside VSCode or with the full dotnet path instead.
-Everything worked, then stopped after an update | Runtime branch changed: redo step 1 and install the extensions on the new branch.
-"No .NET 10.x SDK installed" but 8 is detected | Too many SDK extensions enabled at once: enable only dotnet10 (step 3).
-"Missing runtimes for .NET 8" | Click Resolve Requirements (step 5).
-
-</body></html>## Flatpak Version
+## Flatpak Version
 
 VSCode is generally installed using its [[Flatpak](https://github.com/peeweek/GamedevOnLinux/wiki/flatpak)](https://github.com/peeweek/GamedevOnLinux/wiki/flatpak) version through GNOME Software. It is the easiest way to install, but it runs inside a sandbox: it can't see the dotnet or mono installed on your system (e.g. `/usr/lib64/dotnet`), so it needs its own SDKs, provided as Flatpak SDK extensions.
 
