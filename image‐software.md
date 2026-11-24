@@ -29,3 +29,11 @@ If you need to replicate the install on multiple machines, it is possible to cop
 - I've got (rare but still present) running instances where the window is clipped partially (afaik it's when it's openend on my 3440x1440 screen, visible area seems to be a FHD size), sometimes out
 - Login screen is a bit difficult to access, sometimes the browser does not sync with the affinity window.
 
+# GIMP (GNU Image Manipulation Program)
+
+Mature, good, fast and reliable, but its UI is kinda lackluster and makes it a bit rough around the edges. My personal take on it is that it would benefit from love regarding UX. Can be installed in any fashion on any OS. Runs well. Not much to say about it. It excells at what it does, but can be a bit frustrating when coming from photoshop.
+
+# Krita
+
+A really good free and open source software, part of the KDE desktop environment, is mature and has a good workflow for 2D Painting. It excels on 2D Onion-skin animation with mature tools and make a strong alternative to adobe animate, and other software like TVPaint.
+
