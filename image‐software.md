@@ -48,6 +48,8 @@ Installing is generally super-easy on popular Linux distributions, and is also a
 
 https://pixieditor.net/
 
+<img alt="image" src="https://github.com/user-attachments/assets/fabf8eb1-38a0-4492-b1e9-664d119757ee" />
+
 A non-destructive image editor with layers based on node graphs. It's really interesting in terms of workflow but can come in really technical. I'd advise any Technical Artist to take a look at it as it can excel in procedural generation.
 
 
