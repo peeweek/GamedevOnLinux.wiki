@@ -1,7 +1,13 @@
+# Image Software
+
+Tools for designing texture on linux, preferably compatible with game workflows. I put them by order of preference
+
+
 # Affinity
 
 Affinity is an alternative to Photoshop, Illustrator and Indesign that wraps all three workflows into one software. It is mostly at feature parity but provides some workflows slightly different.
 
+<img alt="Affinity Window" src="https://github.com/user-attachments/assets/8978748c-07a7-4c71-ad97-dfcbd8e0aef3" />
 
 ## Installing
 
@@ -9,7 +15,7 @@ The install experience of Affinity is quite random depending on your machine. Th
 - [Affinity On Linux](https://github.com/seapear/AffinityOnLinux) : provides step-by-step and comprehensive guides to have it running with wine on various environments (bottles, lutris, etc)
 - [Linux Affinity Installer](https://github.com/ryzendew/Linux-Affinity-Installer) is a repo where you can find a one-click installer but also an already configured image under the Releases tab. The appimage provided worked like a charm for me, but is quite outdated.
 
-## Weapon of choice : Affinity Installer
+## Weapon of choice for installing : Affinity Installer
 
 https://github.com/ryzendew/Linux-Affinity-Installer
 
@@ -20,6 +26,6 @@ If you need to replicate the install on multiple machines, it is possible to cop
 
 ### Caveats of Affinity On Linux (as time of writing 2026-11-20)
 
-- I've got (rare but still present) running instances where the window is clipped partially (afaik it's when it's openend on my 3440x1440 screen, visible area seems to be a FHD size)
+- I've got (rare but still present) running instances where the window is clipped partially (afaik it's when it's openend on my 3440x1440 screen, visible area seems to be a FHD size), sometimes out
 - Login screen is a bit difficult to access, sometimes the browser does not sync with the affinity window.
 
