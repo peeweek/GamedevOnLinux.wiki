@@ -1,3 +1,7 @@
+# WARNING : Currently Broken !
+
+Currently, recent versions of Fork seem not to work anymore on wine builds (seems related to lacking support on WinRT). Issue happens with `Fork-2.23.0.exe`
+
 # General Info
 
 Git fork works well under wine on linux at the expense of being aware of some limitations
