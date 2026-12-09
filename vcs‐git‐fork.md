@@ -30,3 +30,19 @@ Similarly to windows, you can create a ssh key, but it will be stored in the pre
 # Limitations
 
 Sometimes, some files are marked as changed but only display a change of permissions. I've not found a solution for that.
+
+
+# Code Snippet for running commands into Bottles
+
+```
+#!/usr/bin/env bash
+BOTTLES=~/.var/app/com.usebottles.bottles/data/bottles
+RUNNER=kron4ek-wine-11.21-staging-amd64
+export WINEPREFIX=~/Applications/Fork/Fork/
+export PATH="$BOTTLES/runners/$RUNNER/bin:$PATH"
+export WINE="$BOTTLES/runners/$RUNNER/bin/wine"
+export WINESERVER="$BOTTLES/runners/$RUNNER/bin/wineserver"
+export PS1="(bottle:Fork) $"
+echo "Running into Bottle :"
+exec "${SHELL:-bash}" -i
+```
